@@ -3,6 +3,10 @@ import torch.nn as nn
  
 class TransformerEncoderLayer(nn.Module):
     def __init__(self, d_model, d_ff, num_heads):
+        # d_model is the dimension of the model
+        # d_ff is the dimension of the feed-forward network
+        # num_heads is the number of attention heads
+        super().__init__()
         super().__init__()
         self.attention = nn.MultiheadAttention(d_model, num_heads, batch_first=True)
         self.ff_proj = nn.Linear(d_model, d_ff)
